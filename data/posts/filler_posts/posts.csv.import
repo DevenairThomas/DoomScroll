@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://c4bvqumhabmic"
+
+[deps]
+
+files=["res://data/posts/posts.pool.translation", "res://data/posts/posts.beat.translation", "res://data/posts/posts.type.translation", "res://data/posts/posts.handle.translation", "res://data/posts/posts.display.translation", "res://data/posts/posts.body.translation", "res://data/posts/posts.en.translation", "res://data/posts/posts.interactions.translation", "res://data/posts/posts.effects.translation", "res://data/posts/posts.conditions.translation", "res://data/posts/posts.weight.translation", "res://data/posts/posts.tags.translation"]
+
+source_file="res://data/posts/posts.csv"
+dest_files=["res://data/posts/posts.pool.translation", "res://data/posts/posts.beat.translation", "res://data/posts/posts.type.translation", "res://data/posts/posts.handle.translation", "res://data/posts/posts.display.translation", "res://data/posts/posts.body.translation", "res://data/posts/posts.en.translation", "res://data/posts/posts.interactions.translation", "res://data/posts/posts.effects.translation", "res://data/posts/posts.conditions.translation", "res://data/posts/posts.weight.translation", "res://data/posts/posts.tags.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
