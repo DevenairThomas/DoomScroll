@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://d2oao3svk57u4"]
+
+[ext_resource type="Script" uid="uid://bdv8piuurcjmv" path="res://feed/feed.gd" id="1_feed"]
+[ext_resource type="Script" uid="uid://d0feie4ef2um7" path="res://test/test_scroll.gd" id="1_y7cm4"]
+
+[node name="Scroll" type="Control" unique_id=1215702074]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_y7cm4")
+
+[node name="Feed" type="Control" parent="." unique_id=900688506]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_feed")

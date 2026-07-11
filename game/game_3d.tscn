@@ -1,0 +1,242 @@
+[gd_scene format=3 uid="uid://cjmi7gogvtesj"]
+
+[ext_resource type="PackedScene" uid="uid://b7d0f7hhh1lf2" path="res://assets/models/phone/phone.tscn" id="3_5arik"]
+
+[sub_resource type="GDScript" id="GDScript_14bb7"]
+script/source = "class_name Game3D
+extends Node3D
+## The real 3D integration (Chunk 7). The Feed renders into a SubViewport, painted
+## onto the phone's screen; mouse input on the glass is forwarded into the viewport
+## (the bridge proven in the spike), and key events are forwarded too so the comment
+## view's Left/A back-navigation works. Placeholder slab phone + box room by default;
+## your real models drop in via the exports below — no code changes needed:
+##
+##   phone_scene       your imported phone model (.glb/.gltf). Leave empty = slab.
+##   screen_mesh_name  NAME of the MeshInstance3D inside the phone model that is the
+##                     screen glass (gets the live feed texture). Wildcards ok
+##                     (\"*screen*\"). Leave empty to auto-detect a mesh named like a
+##                     screen; if none is found, every mesh name is printed to the
+##                     Output panel so you can see what to type here.
+##   screen_size       physical width/height (m) of that screen surface — drives
+##                     the touch mapping. Match your model.
+##   apartment_scene   your apartment model. Leave empty = dark box room.
+##   flip_u/flip_v/swap_uv  orientation fixes, same as the spike.
+
+const VP_SIZE := Vector2i(540, 960)
+
+@export_group(\"Models (leave empty for placeholders)\")
+@export var phone_scene: PackedScene
+@export var screen_mesh_name := \"\"
+@export var apartment_scene: PackedScene
+@export_group(\"Screen mapping\")
+@export var screen_size := Vector2(0.15, 0.2667)   # 9:16, matches VP_SIZE
+@export var flip_u := false
+@export var flip_v := false
+@export var swap_uv := false
+@export_group(\"Mood\")
+@export var glow_energy := 1.6
+@export var run_seed := 3
+
+var _camera: Camera3D
+var _screen: MeshInstance3D
+var _subviewport: SubViewport
+var _screen_ui: ScreenUI
+var _glow: OmniLight3D
+var _capturing := false
+
+func _ready() -> void:
+	Director.reset(run_seed)
+	_build_environment()
+	_build_room()
+	_build_viewport()
+	_build_phone()
+	_build_glow()
+	_build_camera()
+	print(\"[game3d] running. F1 toggles the on-glass debug line.\")
+	print(\"[game3d] screen mirrored/rotated? toggle flip_u / flip_v / swap_uv in the Inspector.\")
+
+func _build_environment() -> void:
+	var we := WorldEnvironment.new()
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color(0.008, 0.008, 0.012)
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.04, 0.05, 0.07)
+	env.ambient_light_energy = 0.5
+	we.environment = env
+	add_child(we)
+
+func _build_room() -> void:
+	if apartment_scene != null:
+		var apt := apartment_scene.instantiate()
+		add_child(apt)
+		return
+	var room := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = Vector3(5, 3, 5)
+	room.mesh = box
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.09, 0.09, 0.11)
+	m.cull_mode = BaseMaterial3D.CULL_FRONT
+	m.roughness = 1.0
+	room.material_override = m
+	room.position = Vector3(0, 0.6, -0.8)
+	add_child(room)
+
+func _build_viewport() -> void:
+	_subviewport = SubViewport.new()
+	_subviewport.size = VP_SIZE
+	_subviewport.transparent_bg = false
+	_subviewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	_subviewport.gui_disable_input = false
+	add_child(_subviewport)
+
+	_screen_ui = ScreenUI.new()
+	_subviewport.add_child(_screen_ui)
+	_screen_ui.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_screen_ui.size = Vector2(VP_SIZE)
+	_screen_ui.set_debug(true)
+
+func _build_phone() -> void:
+	var phone_root: Node3D
+	if phone_scene != null:
+		phone_root = phone_scene.instantiate() as Node3D
+		add_child(phone_root)
+		_screen = _find_screen_mesh(phone_root)
+	else:
+		phone_root = Node3D.new()
+		phone_root.name = \"PhonePlaceholder\"
+		add_child(phone_root)
+		var body := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3(screen_size.x + 0.012, screen_size.y + 0.012, 0.012)
+		body.mesh = bm
+		var bmat := StandardMaterial3D.new()
+		bmat.albedo_color = Color(0.02, 0.02, 0.03)
+		bmat.roughness = 0.4
+		bmat.metallic = 0.3
+		body.material_override = bmat
+		phone_root.add_child(body)
+
+	if _screen == null:
+		_screen = MeshInstance3D.new()
+		var q := QuadMesh.new()
+		q.size = screen_size
+		_screen.mesh = q
+		_screen.position = Vector3(0, 0, 0.0062)
+		phone_root.add_child(_screen)
+
+	var smat := StandardMaterial3D.new()
+	smat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED   # screens are self-lit
+	smat.albedo_texture = _subviewport.get_texture()
+	_screen.material_override = smat
+
+	# Slight resting tilt, as if propped in your hands.
+	phone_root.rotation_degrees = Vector3(-12, 0, 0)
+	phone_root.position = Vector3(0, -0.02, 0)
+
+func _build_glow() -> void:
+	_glow = OmniLight3D.new()
+	_glow.light_color = Color(0.62, 0.74, 1.0)
+	_glow.light_energy = glow_energy
+	_glow.omni_range = 2.8
+	_glow.position = Vector3(0, 0.05, 0.2)
+	add_child(_glow)
+
+func _build_camera() -> void:
+	_camera = Camera3D.new()
+	_camera.fov = 46
+	add_child(_camera)
+	_camera.position = Vector3(0, 0.06, 0.5)
+	_camera.look_at(Vector3(0, -0.01, 0), Vector3.UP)
+	_camera.current = true
+
+## Locate the screen mesh inside a runtime-instantiated model. By name if given
+## (recursive, wildcards ok), else by heuristic; else report what IS in the model.
+func _find_screen_mesh(root: Node) -> MeshInstance3D:
+	if screen_mesh_name != \"\":
+		var n := root.find_child(screen_mesh_name, true, false)
+		if n is MeshInstance3D:
+			print(\"[game3d] using screen mesh: \", n.name)
+			return n
+		push_warning(\"[game3d] no MeshInstance3D named '%s' in phone_scene\" % screen_mesh_name)
+	var meshes: Array = []
+	var stack: Array = [root]
+	while not stack.is_empty():
+		var node: Node = stack.pop_back()
+		if node is MeshInstance3D:
+			meshes.append(node)
+			var lname := String(node.name).to_lower()
+			if lname.contains(\"screen\") or lname.contains(\"glass\") or lname.contains(\"display\"):
+				print(\"[game3d] auto-detected screen mesh: \", node.name)
+				return node
+		for c in node.get_children():
+			stack.append(c)
+	print(\"[game3d] couldn't find a screen mesh. Meshes in your phone model:\")
+	for m in meshes:
+		print(\"[game3d]   - \", m.name)
+	print(\"[game3d] set screen_mesh_name to one of these (a fallback quad is used for now).\")
+	return null
+
+# ── INPUT BRIDGE: glass -> SubViewport pixels; keys forwarded whole ──
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		if event.pressed and event.keycode == KEY_F1 and not event.echo:
+			_screen_ui.set_debug(not _screen_ui._debug.visible)
+			return
+		_subviewport.push_input(event.duplicate(), true)   # Left/A reach the comment view
+		return
+	if _camera == null or _subviewport == null or _screen == null:
+		return
+	if not (event is InputEventMouseButton or event is InputEventMouseMotion):
+		return
+
+	var mp := get_viewport().get_mouse_position()
+	var from := _camera.project_ray_origin(mp)
+	var dir := _camera.project_ray_normal(mp)
+
+	var origin := _screen.global_transform.origin
+	var normal := _screen.global_transform.basis.z.normalized()
+	var denom := dir.dot(normal)
+	if absf(denom) < 1e-6:
+		return
+	var t := (origin - from).dot(normal) / denom
+	if t < 0.0:
+		return
+	var hit := from + dir * t
+	var local := _screen.to_local(hit)
+
+	var u := local.x / screen_size.x + 0.5
+	var v := 0.5 - local.y / screen_size.y
+	if swap_uv:
+		var tmp := u
+		u = v
+		v = tmp
+	if flip_u:
+		u = 1.0 - u
+	if flip_v:
+		v = 1.0 - v
+
+	var on := u >= 0.0 and u <= 1.0 and v >= 0.0 and v <= 1.0
+	if event is InputEventMouseButton:
+		if event.pressed and on:
+			_capturing = true
+		elif not event.pressed:
+			_capturing = false
+	if not (on or _capturing):
+		return
+
+	var px := Vector2(clampf(u, 0.0, 1.0) * VP_SIZE.x, clampf(v, 0.0, 1.0) * VP_SIZE.y)
+	var e := event.duplicate()
+	if e is InputEventMouseButton:
+		(e as InputEventMouseButton).position = px
+		(e as InputEventMouseButton).global_position = px
+	elif e is InputEventMouseMotion:
+		(e as InputEventMouseMotion).position = px
+		(e as InputEventMouseMotion).global_position = px
+	_subviewport.push_input(e, true)
+"
+
+[node name="Game3D" type="Node3D" unique_id=1520834126]
+script = SubResource("GDScript_14bb7")
+phone_scene = ExtResource("3_5arik")

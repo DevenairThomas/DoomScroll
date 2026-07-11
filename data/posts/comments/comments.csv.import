@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cas8axxrlguep"
+
+[deps]
+
+files=["res://data/posts/comments/comments.role.translation", "res://data/posts/comments/comments.handle.translation", "res://data/posts/comments/comments.name.translation", "res://data/posts/comments/comments.text.translation", "res://data/posts/comments/comments.en.translation"]
+
+source_file="res://data/posts/comments/comments.csv"
+dest_files=["res://data/posts/comments/comments.role.translation", "res://data/posts/comments/comments.handle.translation", "res://data/posts/comments/comments.name.translation", "res://data/posts/comments/comments.text.translation", "res://data/posts/comments/comments.en.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

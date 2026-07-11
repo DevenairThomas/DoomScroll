@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://c0056wdcs0tup"
+
+[deps]
+
+files=["res://data/posts/narrative/hollow_church/hollow_church.pool.translation", "res://data/posts/narrative/hollow_church/hollow_church.beat.translation", "res://data/posts/narrative/hollow_church/hollow_church.type.translation", "res://data/posts/narrative/hollow_church/hollow_church.handle.translation", "res://data/posts/narrative/hollow_church/hollow_church.display.translation", "res://data/posts/narrative/hollow_church/hollow_church.body.translation", "res://data/posts/narrative/hollow_church/hollow_church.en.translation", "res://data/posts/narrative/hollow_church/hollow_church.interactions.translation", "res://data/posts/narrative/hollow_church/hollow_church.effects.translation", "res://data/posts/narrative/hollow_church/hollow_church.conditions.translation", "res://data/posts/narrative/hollow_church/hollow_church.weight.translation", "res://data/posts/narrative/hollow_church/hollow_church.tags.translation", "res://data/posts/narrative/hollow_church/hollow_church.comment.translation", "res://data/posts/narrative/hollow_church/hollow_church.comment.translation", "res://data/posts/narrative/hollow_church/hollow_church.likes.translation", "res://data/posts/narrative/hollow_church/hollow_church.dislikes.translation", "res://data/posts/narrative/hollow_church/hollow_church.comments.translation"]
+
+source_file="res://data/posts/narrative/hollow_church/hollow_church.csv"
+dest_files=["res://data/posts/narrative/hollow_church/hollow_church.pool.translation", "res://data/posts/narrative/hollow_church/hollow_church.beat.translation", "res://data/posts/narrative/hollow_church/hollow_church.type.translation", "res://data/posts/narrative/hollow_church/hollow_church.handle.translation", "res://data/posts/narrative/hollow_church/hollow_church.display.translation", "res://data/posts/narrative/hollow_church/hollow_church.body.translation", "res://data/posts/narrative/hollow_church/hollow_church.en.translation", "res://data/posts/narrative/hollow_church/hollow_church.interactions.translation", "res://data/posts/narrative/hollow_church/hollow_church.effects.translation", "res://data/posts/narrative/hollow_church/hollow_church.conditions.translation", "res://data/posts/narrative/hollow_church/hollow_church.weight.translation", "res://data/posts/narrative/hollow_church/hollow_church.tags.translation", "res://data/posts/narrative/hollow_church/hollow_church.comment.translation", "res://data/posts/narrative/hollow_church/hollow_church.comment.translation", "res://data/posts/narrative/hollow_church/hollow_church.likes.translation", "res://data/posts/narrative/hollow_church/hollow_church.dislikes.translation", "res://data/posts/narrative/hollow_church/hollow_church.comments.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

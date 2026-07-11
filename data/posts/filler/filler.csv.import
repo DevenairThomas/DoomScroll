@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://d0cvpnwh3wp0w"
+
+[deps]
+
+files=["res://data/posts/filler/filler.pool.translation", "res://data/posts/filler/filler.en.translation", "res://data/posts/filler/filler.type.translation", "res://data/posts/filler/filler.handle.translation", "res://data/posts/filler/filler.display.translation", "res://data/posts/filler/filler.body.translation", "res://data/posts/filler/filler.en.translation", "res://data/posts/filler/filler.interactions.translation", "res://data/posts/filler/filler.effects.translation", "res://data/posts/filler/filler.en.translation", "res://data/posts/filler/filler.weight.translation", "res://data/posts/filler/filler.tags.translation", "res://data/posts/filler/filler.comment.translation", "res://data/posts/filler/filler.comment.translation", "res://data/posts/filler/filler.likes.translation", "res://data/posts/filler/filler.dislikes.translation", "res://data/posts/filler/filler.comments.translation"]
+
+source_file="res://data/posts/filler/filler.csv"
+dest_files=["res://data/posts/filler/filler.pool.translation", "res://data/posts/filler/filler.en.translation", "res://data/posts/filler/filler.type.translation", "res://data/posts/filler/filler.handle.translation", "res://data/posts/filler/filler.display.translation", "res://data/posts/filler/filler.body.translation", "res://data/posts/filler/filler.en.translation", "res://data/posts/filler/filler.interactions.translation", "res://data/posts/filler/filler.effects.translation", "res://data/posts/filler/filler.en.translation", "res://data/posts/filler/filler.weight.translation", "res://data/posts/filler/filler.tags.translation", "res://data/posts/filler/filler.comment.translation", "res://data/posts/filler/filler.comment.translation", "res://data/posts/filler/filler.likes.translation", "res://data/posts/filler/filler.dislikes.translation", "res://data/posts/filler/filler.comments.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

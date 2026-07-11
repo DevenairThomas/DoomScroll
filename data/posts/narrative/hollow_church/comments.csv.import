@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dbbqpwchcmjnc"
+
+[deps]
+
+files=["res://data/posts/narrative/hollow_church/comments.role.translation", "res://data/posts/narrative/hollow_church/comments.handle.translation", "res://data/posts/narrative/hollow_church/comments.name.translation", "res://data/posts/narrative/hollow_church/comments.text.translation", "res://data/posts/narrative/hollow_church/comments.effects.translation"]
+
+source_file="res://data/posts/narrative/hollow_church/comments.csv"
+dest_files=["res://data/posts/narrative/hollow_church/comments.role.translation", "res://data/posts/narrative/hollow_church/comments.handle.translation", "res://data/posts/narrative/hollow_church/comments.name.translation", "res://data/posts/narrative/hollow_church/comments.text.translation", "res://data/posts/narrative/hollow_church/comments.effects.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

@@ -1,0 +1,31 @@
+comment_id,role,handle,name,text,effects
+hc_b0,npc,@m.reyes,Mara R.,scrolling at 2am and THIS is what finds me lol,
+hc_b0,npc,@quietjon,Jon,the little white heart is everywhere lately 🤍,
+hc_b0,npc,@member,A Member,we're just here. that's all. 🤍,
+hc_b0,npc,@skept,Dani,is this an ad or a cry for help,
+hc_b0,npc,@you_friend,Priya,ok this weirdly made me feel seen,
+hc_b0,player,[handle],You,🤍,aff+4; align-1
+hc_b1,npc,@t.reyes,Theo,Dana you good?? call me,
+hc_b1,npc,@member,A Member,"happy for you, friend 🤍",
+hc_b1,npc,@lurk,Sam,"11 days off the algorithm, get it bestie",
+hc_b1,npc,@uneasy,Kay,this reads like a hostage video and no one's saying it,
+hc_b1,player,[handle],You,proud of you 🤍,aff+5; align-1
+hc_b2,npc,@witness,Lena,they replied to YOU?? 🤍,
+hc_b2,npc,@member,A Member,welcome home. we've been holding your seat. 🤍,
+hc_b2,npc,@samemsg,Ortega,i got the same message. word for word.,
+hc_b2,npc,@please,Robin,"don't reply to it. [handle], please.",
+hc_b2,player,[handle],You,🤍,aff+6; align-1
+hc_b3,npc,@member,A Member,the family you were born into handed you noise 🤍,
+hc_b3,npc,@level1,Cass,Level One changed everything for me,
+hc_b3,npc,@drift,Wes,stop explaining yourself to the people from before,
+hc_b3,npc,@scared,Noa,this is a cult. right? someone tell me i'm wrong,
+hc_b3,player,[handle],You,i'm listening 🤍,aff+6; align-1
+hc_b5,npc,@member,A Member,the door closes from your side 🤍,
+hc_b5,npc,@clock,Imani,03:00 left. don't waste it.,
+hc_b5,npc,@gone,Bo,i can't log off anymore and i'm okay with that 🤍,
+hc_b5,npc,@here,Tam,[handle] are you seeing this too,
+hc_b5,player,[handle],You,i can't stop reading 🤍,aff+7; align-2
+hc_b7,npc,@old_friend,Priya,...is that actually you?,
+hc_b7,npc,@member,A Member,come back. we kept the light on. 🤍,
+hc_b7,npc,@relief,Theo,oh thank god,
+hc_b7,player,[handle],You,I'm still here.,align+2
