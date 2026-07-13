@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cjmi7gogvtesj"]
+
+[ext_resource type="Script" uid="uid://lc7bm6tygx81" path="res://phone/game_phone.gd" id="1_r47on"]
+[ext_resource type="PackedScene" uid="uid://b7d0f7hhh1lf2" path="res://assets/models/phone/PhoneModel.tscn" id="2_xle18"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_14bb7"]
+size = Vector2(0.07, 0.15)
+
+[node name="GamePhone" type="Node3D" unique_id=1520834126]
+script = ExtResource("1_r47on")
+screen_path = NodePath("PhoneModel/UIOverlay")
+
+[node name="PhoneModel" parent="." unique_id=1729539125 instance=ExtResource("2_xle18")]
+
+[node name="UIOverlay" type="MeshInstance3D" parent="PhoneModel" unique_id=222455687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.037096687, 0.07923043, 0.004363112)
+mesh = SubResource("QuadMesh_14bb7")

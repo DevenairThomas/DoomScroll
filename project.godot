@@ -11,8 +11,13 @@ config_version=5
 [application]
 
 config/name="Doom Scroll"
+run/main_scene="uid://cjmi7gogvtesj"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Director="*uid://c4vmuuggyqk8v"
 
 [physics]
 

@@ -19,6 +19,14 @@ extends Resource
 @export var weight: float = 1.0
 @export var tags: PackedStringArray = []
 
+# --- comment section + visible counts ---
+@export var comment_id: String = ""
+@export var comment_min: int = 0
+@export var comment_max: int = 0
+@export var likes: int = 0
+@export var dislikes: int = 0
+@export var comments: int = 0
+
 func has_tag(t: String) -> bool:
 	return tags.has(t)
 
