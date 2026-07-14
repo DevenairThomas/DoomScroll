@@ -8,7 +8,7 @@ extends RefCounted
 # interactions : like,comment,share,hide,report
 # effects: override grammar. Leave BLANK to inherit the Director's default deltas
 # 	Syntax: <interaction>:<stat><±N>[,<stat><±N>] ; <interaction>:...
-# stats: aff (affinity toward posts thread), align (ending alignment)
+# stats: aff (affinity toward posts narrative), align (ending alignment)
 #	e.g like:align+2; share:align+3, aff+1
 # conditions: OPTIONAL eligibility, key:value pairs separated by ;
 #	e.g min_phase:2; ending:good

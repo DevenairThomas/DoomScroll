@@ -33,6 +33,10 @@ var _capturing := false
 
 func _ready() -> void:
 	Director.reset(run_seed)
+	EventEngine.reset()
+	EventEngine.event_triggered.connect(func(channel, intensity, payload):
+		print("[event] %6.1fs  slot %3d  aff %3.0f  |  %s / %s  %s" 
+			% [EventEngine.run_time, Director.slot, Director.affinity, channel, intensity, payload]))
 
 	# ── the screen quad you placed in the editor ──
 	_screen = get_node(screen_path) as MeshInstance3D

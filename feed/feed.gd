@@ -42,13 +42,13 @@ var _drag_touch := false
 var _samples: Array = []
 var _ended := false
 
-# dwell (attention feeds the thread)
+# dwell (attention feeds the narrative)
 var _focused_card: PostCard = null
 var _focus_start := 0.0
 # pull-to-refresh
 var _refresh_ui: Label
 var _refreshing := false
-# comment view (full-screen thread over the feed)
+# comment view (full-screen narrative over the feed)
 var _comment_view: CommentView
 
 func setup(player_handle: String) -> void:
@@ -243,7 +243,7 @@ func _on_comment_posted(post: PostData) -> void:
 
 # ── DWELL: the card nearest the viewport center is "being viewed". When focus
 #    moves off a card, report how long it was watched. Lingering on a cult post
-#    feeds the thread; flying past it pulls back. (Director gates this to cult.)
+#    feeds the narrative; flying past it pulls back. (Director gates this to cult.)
 func _update_dwell() -> void:
 	var vp_center := size.y * 0.5
 	var best: PostCard = null

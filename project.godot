@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Director="*uid://c4vmuuggyqk8v"
+EventEngine="*uid://buy8s6je1gy7g"
 
 [physics]
 

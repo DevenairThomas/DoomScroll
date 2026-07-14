@@ -1,6 +1,6 @@
 class_name CommentView
 extends Control
-## The comment thread for one post, presented as ITS OWN CARD floating in the same
+## The comment _narrative for one post, presented as ITS OWN CARD floating in the same
 ## bounds the feed occupies (not full-screen). Layout: ← back bar, then the original
 ## post at the top middle, then the comments below, with the player's pending
 ## comment pinned at the card's bottom and a centered Post button.
@@ -26,7 +26,7 @@ var _title: Label
 var _post_name: Label
 var _post_handle: Label
 var _post_body: RichTextLabel
-var _thread: VBoxContainer
+var _narrative: VBoxContainer
 var _scroll: ScrollContainer
 var _composer: PanelContainer
 var _tween: Tween
@@ -97,7 +97,7 @@ func _build() -> void:
 	barline.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(barline)
 
-	# ── scrollable: original post (top middle) then the thread ──
+	# ── scrollable: original post (top middle) then the narrative ──
 	_scroll = ScrollContainer.new()
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -148,11 +148,11 @@ func _build() -> void:
 	div.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	inner.add_child(div)
 
-	_thread = VBoxContainer.new()
-	_thread.add_theme_constant_override("separation", 12)
-	_thread.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_thread.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	inner.add_child(_thread)
+	_narrative = VBoxContainer.new()
+	_narrative.add_theme_constant_override("separation", 12)
+	_narrative.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_narrative.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inner.add_child(_narrative)
 
 	# ── composer pinned at the card's bottom ──
 	_composer = PanelContainer.new()
@@ -185,7 +185,7 @@ func open(p: PostData, player_handle: String, width: float) -> void:
 	_post_handle.text = p.handle.replace("[handle]", player_handle)
 	_post_body.text = p.resolved_body(player_handle)
 
-	for c in _thread.get_children():
+	for c in _narrative.get_children():
 		c.queue_free()
 	var npcs: Array = Director.comments_for(p)
 	if npcs.is_empty():
@@ -194,11 +194,11 @@ func open(p: PostData, player_handle: String, width: float) -> void:
 		none.add_theme_font_size_override("font_size", 12)
 		none.add_theme_color_override("font_color", Color(0.45, 0.45, 0.5))
 		none.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_thread.add_child(none)
+		_narrative.add_child(none)
 	for c in npcs:
 		var cd := c as CommentData
 		if cd != null:
-			_thread.add_child(_comment_row(cd, false))
+			_narrative.add_child(_comment_row(cd, false))
 
 	_player_cd = Director.player_comment_for(p)
 	_build_composer()
@@ -331,7 +331,7 @@ func _on_post() -> void:
 		return
 	_posted = true
 	emit_signal("posted", _post)
-	_thread.add_child(_comment_row(_player_cd, true))
+	_narrative.add_child(_comment_row(_player_cd, true))
 	_composer.visible = false
 	await get_tree().process_frame
 	_scroll.scroll_vertical = int(_scroll.get_v_scroll_bar().max_value)   # show your comment

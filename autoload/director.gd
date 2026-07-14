@@ -1,32 +1,23 @@
 extends Node
 ##  THE DIRECTOR  (autoload name: "Director")
-##  ============================================================================
-##  ⚠ CHUNK 2 STUB ⚠  The PUBLIC API and SIGNALS below are FINAL — the feed,
-##  audio, scares, and debug panel all bind to them. The *serving brain* is a
-##  placeholder (fixed beat schedule + filler/noise roll) so we can verify the
-##  run's SHAPE in plain text before any UI exists. Milestone 3 swaps the brain
-##  (affinity-driven serving, frozen alignment, rolled scares, soft rails)
-##  WITHOUT changing anything below.
-##  ============================================================================
 
 # ---- SIGNALS (final) -------------------------------------------------------
 signal slot_served(slot: int, post: PostData)
 signal phase_changed(phase_idx: int, phase_name: String)
 signal beat_advanced(beat_idx: int, post: PostData)
-signal thread_locked(thread: String)
-signal affinity_changed(thread: String, value: float)
+signal narrative_locked(narrative: String)
+signal affinity_changed(narrative: String, value: float)
 signal alignment_changed(value: float)
-signal scare_requested(channel: String, intensity: String, payload: Dictionary)
 signal run_concluded(ending: String)
 signal refreshed()
 
 # ---- TUNABLE KNOBS (debug panel binds to these in M3) ----------------------
 const TOTAL_SLOTS := 100
-const THREAD := "hollow_church"
+const NARRATIVE := "hollow_church"
 const PHASE_BOUNDS := [12, 34, 60, 84]                        # slot upper bounds of phases 0..3
 const PHASE_NAMES := ["Calibration", "Lean", "Escalation", "Dread", "Finale"]
 @export var filler_pct: Array = [0.85, 0.72, 0.60, 0.48, 0.35]
-## Folders scanned (recursively) for content CSVs. Add a path here if a thread
+## Folders scanned (recursively) for content CSVs. Add a path here if a narrative
 ## folder lives outside res://data — no code change needed.
 @export var content_roots: Array[String] = ["res://data"]
 ## 0 = randomize each run. Non-zero = deterministic (used by tests / repro).
@@ -118,7 +109,7 @@ func request_next_post() -> PostData:
 	if post == null:
 		var fp: float = filler_pct[_phase]
 		if locked and not _revealed_beats.is_empty() and _rng.randf() > fp:
-			post = _pick_thread_noise()
+			post = _pick_narrative_noise()
 		if post == null:
 			post = _pick_filler()
 
@@ -157,7 +148,7 @@ func _log_interaction(post: PostData, kind: String, engaged: bool) -> void:
 	})
 
 ## Dwell is the ONE automatic, non-authored signal: attention itself feeds the
-## thread. Lingering on a cult post deepens it; fast-scrolling past pulls back a
+## narrative. Lingering on a cult post deepens it; fast-scrolling past pulls back a
 ## little. (Only counts on cult posts.)
 func apply_dwell(post: PostData, seconds: float) -> void:
 	if post == null or not post.is_cult():
@@ -167,7 +158,7 @@ func apply_dwell(post: PostData, seconds: float) -> void:
 
 func notify_refresh() -> void:
 	emit_signal("refreshed")
-	emit_signal("scare_requested", "stinger", "light", {"reason": "refresh"})
+	#emit_signal("light", {"reason": "refresh"})
 
 # ---- DEBUG JIG (final) -----------------------------------------------------
 func force_beat(n: int) -> void:
@@ -193,7 +184,7 @@ func _apply_delta(stat: String, value: float) -> void:
 	match stat:
 		"aff":
 			affinity = clampf(affinity + value, 0.0, 100.0)
-			emit_signal("affinity_changed", THREAD, affinity)
+			emit_signal("affinity_changed", NARRATIVE, affinity)
 		"align":
 			alignment = clampf(alignment + value, -10.0, 10.0)
 			emit_signal("alignment_changed", alignment)
@@ -230,15 +221,10 @@ func _pick_beat(beat_idx: int) -> PostData:
 
 	if beat_idx == 2 and not locked:
 		locked = true
-		emit_signal("thread_locked", THREAD)
-		emit_signal("scare_requested", "stinger", "light", {"reason": "lock"})
-	if beat_idx >= 3:
-		emit_signal("scare_requested", "in_feed", "light", {"reason": "beat_%d" % beat_idx})
-	if beat_idx == 7 and chosen.has_tag("heavy_scare"):
-		emit_signal("scare_requested", "room", "heavy", {"reason": "finale"})
+		emit_signal("narrative_locked", NARRATIVE)
 	return chosen
 
-func _pick_thread_noise() -> PostData:
+func _pick_narrative_noise() -> PostData:
 	var b: int = _revealed_beats[_rng.randi() % _revealed_beats.size()]
 	var pool: Array = _by_beat.get(b, [])
 	return pool[_rng.randi() % pool.size()] if not pool.is_empty() else null

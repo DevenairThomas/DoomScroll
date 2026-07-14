@@ -19,7 +19,7 @@ func _ready() -> void:
 	# Record events as they fire, then drive a full run.
 	Director.phase_changed.connect(func(idx, n): _phase_changes.append({"slot": Director.slot, "idx": idx, "name": n}))
 	Director.beat_advanced.connect(func(b, p): _beats.append({"slot": Director.slot, "beat": b, "id": p.id}))
-	Director.thread_locked.connect(func(_t): _lock_slot = Director.slot)
+	Director.narrative_locked.connect(func(_t): _lock_slot = Director.slot)
 	Director.run_concluded.connect(func(e): _ending = e)
 
 	Director.reset(SEED)
@@ -42,12 +42,12 @@ func _build_report(timeline: Array[PostData]) -> String:
 	L.append("")
 
 	# ---- Timeline strip: one glyph per slot, grouped by phase ----
-	#   .  filler        c  thread-noise (cult, post-lock)
+	#   .  filler        c  narrative-noise (cult, post-lock)
 	#   B  story beat    L  lock (Beat 2)
 	var beat_slots := {}
 	for b in _beats:
 		beat_slots[b["slot"]] = b["beat"]
-	L.append("Timeline (. filler  c thread-noise  B beat  L lock):")
+	L.append("Timeline (. filler  c narrative-noise  B beat  L lock):")
 	var line := ""
 	var last_phase := 0
 	for i in timeline.size():
